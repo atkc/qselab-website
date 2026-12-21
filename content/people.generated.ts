@@ -3,56 +3,67 @@ export const generatedPeople = [
   {
     "name": "Anthony K. C. Tan",
     "role": "Principal Investigator",
-    "image": "/images/people/PI_Anthony_K_C_Tan.jpg",
     "alt": "Portrait of Anthony K. C. Tan",
-    "email": "tan.anthony@nus.edu.sg"
+    "email": "tan.anthony@nus.edu.sg",
+    "image": "/images/people/PI_Anthony_K_C_Tan_1.webp",
+    "hoverImage": "/images/people/PI_Anthony_K_C_Tan_2.webp"
+  },
+  {
+    "name": "Anuj",
+    "role": "Postdoctoral Researcher",
+    "alt": "Portrait of Anuj",
+    "image": "/images/people/PD_Anuj_1.webp",
+    "hoverImage": "/images/people/PD_Anuj_2.webp"
   },
   {
     "name": "Dayne Dai",
     "role": "PhD Student",
-    "image": "/images/people/PHD_Dayne_Dai.jpeg",
-    "alt": "Portrait of Dayne Dai"
+    "alt": "Portrait of Dayne Dai",
+    "image": "/images/people/PG_Dayne_Dai_1.webp",
+    "hoverImage": "/images/people/PG_Dayne_Dai_2.webp"
   },
   {
     "name": "Huaizheng Ye",
     "role": "PhD Student",
-    "image": "/images/people/PHD_Huaizheng_Ye.jpeg",
-    "alt": "Portrait of Huaizheng Ye"
+    "alt": "Portrait of Huaizheng Ye",
+    "image": "/images/people/PG_Huaizheng_Ye_1.webp",
+    "hoverImage": "/images/people/PG_Huaizheng_Ye_2.webp"
   },
   {
     "name": "Priyanshu Bhattacharya",
     "role": "Research Engineer",
-    "image": "/images/people/RE_Priyanshu_Bhattacharya.jpeg",
-    "alt": "Portrait of Priyanshu Bhattacharya"
+    "alt": "Portrait of Priyanshu Bhattacharya",
+    "image": "/images/people/RE_Priyanshu_Bhattacharya_1.webp",
+    "hoverImage": "/images/people/RE_Priyanshu_Bhattacharya_2.webp"
   },
   {
     "name": "Grace Lee",
     "role": "Undergraduate",
-    "image": "/images/people/UG_Grace_Lee.jpeg",
-    "alt": "Portrait of Grace Lee"
+    "alt": "Portrait of Grace Lee",
+    "image": "/images/people/UG_Grace_Lee_1.jpeg"
   },
   {
     "name": "Kristoffer Videl Wijono",
     "role": "Undergraduate",
-    "image": "/images/people/UG_Kristoffer_Videl_Wijono.jpeg",
-    "alt": "Portrait of Kristoffer Videl Wijono"
+    "alt": "Portrait of Kristoffer Videl Wijono",
+    "image": "/images/people/UG_Kristoffer_Videl_Wijono_1.jpeg"
   },
   {
     "name": "Qi Yuan Yu",
     "role": "Undergraduate",
-    "image": "/images/people/UG_Qi_Yuan_Yu.jpeg",
-    "alt": "Portrait of Qi Yuan Yu"
+    "alt": "Portrait of Qi Yuan Yu",
+    "image": "/images/people/UG_Qi_Yuan_Yu_1.jpeg"
   },
   {
     "name": "Surya Nayar",
     "role": "Undergraduate",
-    "image": "/images/people/UG_Surya_Nayar.jpeg",
-    "alt": "Portrait of Surya Nayar"
+    "alt": "Portrait of Surya Nayar",
+    "image": "/images/people/UG_Surya_Nayar_1.jpeg"
   },
   {
     "name": "Yong Le Lee",
     "role": "Undergraduate",
-    "image": "/images/people/UG_Yong_Le_Lee.jpeg",
-    "alt": "Portrait of Yong Le Lee"
+    "alt": "Portrait of Yong Le Lee",
+    "image": "/images/people/UG_Yong_Le_Lee_1.jpeg"
   }
 ] as const;

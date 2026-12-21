@@ -4,6 +4,7 @@ export type Person = {
   name: string;
   role: string;
   image: string;
+  hoverImage?: string;
   alt: string;
   email?: string;
   bio?: string;

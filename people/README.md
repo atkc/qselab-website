@@ -1,22 +1,16 @@
 # People portraits
 
-Add portrait images to this folder. The site reads them automatically during deployment and accepts `.png`, `.jpg`, and `.jpeg` files, including uppercase variants.
+Add a square WebP, JPEG or PNG to this folder as `ROLE_Full_Name_1.webp`.
+For a second photo on hover, add `ROLE_Full_Name_2.webp` with the same role and name.
+For example, `PG_Dayne_Dai_1.webp` and `PG_Dayne_Dai_2.webp` make one card.
+A single default photo stays static. Unnumbered portraits also count as defaults.
 
-Use one of these filename prefixes:
+Profiles appear alphabetically within each role in this order:
 
-- `PI_` — Principal Investigator
-- `PD_` — Postdoctoral Researcher
-- `PHD_` — PhD Student
-- `RE_` — Research Engineer
-- `UG_` — Undergraduate
+- PI — Principal Investigator
+- PD — Postdoctoral Researcher
+- PG — PhD Student (PHD also accepted)
+- RE — Research Engineer
+- UG — Undergraduate
 
-Write the person's name after the prefix, separating words with underscores. For example:
-
-```text
-PI_Anthony_K_C_Tan.jpg
-PD_Jane_Doe.jpeg
-PHD_Alex_Tan.png
-RE_Priyanshu_Bhattacharya.jpeg
-```
-
-The People section is regenerated whenever the website is deployed. Profiles are ordered by role (Principal Investigator, Postdoctoral Researcher, PhD Student, Research Engineer, Undergraduate) and then alphabetically by name.
+The build regenerates the roster and copies photos into public/images/people.

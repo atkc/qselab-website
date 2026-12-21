@@ -130,7 +130,10 @@ export default function Home() {
             {people.map((person) => (
               <article className="person-card" key={person.name}>
                 <div className="person-photo">
-                  <img src={person.image} alt={person.alt} width="1653" height="2302" loading="lazy" />
+                  <img src={person.image} alt={person.alt} width="800" height="800" loading="lazy" />
+                  {person.hoverImage && (
+                    <img className="person-alternate" src={person.hoverImage} alt="" width="800" height="800" loading="lazy" />
+                  )}
                 </div>
                 <div className="person-copy">
                   <h3>{person.name}</h3>

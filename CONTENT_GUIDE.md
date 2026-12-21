@@ -28,15 +28,7 @@ The publication archive groups papers by year and updates its filters and result
 
 ## Add a person
 
-Add a portrait to the top-level `people/` folder. A square or portrait image on a plain background works best. The website accepts `.png`, `.jpg`, and `.jpeg` files and generates the People section automatically from the filename prefix:
-
-- `PI_` — Principal Investigator
-- `PD_` — Postdoctoral Researcher
-- `RE_` — Research Engineer
-- `PHD_` — PhD Student
-- `UG_` — Undergraduate
-
-Use underscores between the words in each person's name, for example `PHD_Alex_Tan.png`. Profiles are ordered by role and then alphabetically by name.
+Use [the portrait naming guide](people/README.md). Add `ROLE_Full_Name_1.webp` in `people/` and optionally a matching `_2` for hover.
 
 ## Edit a research theme
 

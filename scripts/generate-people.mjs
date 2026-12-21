@@ -9,22 +9,12 @@ const outputFile = path.join(projectRoot, "content", "people.generated.ts");
 const roleDetails = {
   PI: { label: "Principal Investigator", order: 0 },
   PD: { label: "Postdoctoral Researcher", order: 1 },
-  PHD: { label: "PhD Student", order: 2 },
+  PG: { label: "PhD Student", order: 2 },
   RE: { label: "Research Engineer", order: 3 },
   UG: { label: "Undergraduate", order: 4 },
 };
 
-const filenamePattern = /^(PI|PHD|UG|RE|PD)_(.+)\.(png|jpe?g)$/i;
-
-async function imageFiles(directory) {
-  try {
-    const entries = await readdir(directory, { withFileTypes: true });
-    return entries.filter((entry) => entry.isFile() && filenamePattern.test(entry.name)).map((entry) => entry.name);
-  } catch (error) {
-    if (error?.code === "ENOENT") return [];
-    throw error;
-  }
-}
+const filenamePattern = /^(PI|PHD|PG|UG|RE|PD)_(.+?)(?:_([12]))?\.(webp|png|jpe?g)$/i;
 
 function displayName(rawName) {
   const spacedName = rawName.replace(/_+/g, " ").replace(/\s+/g, " ").trim();
@@ -37,16 +27,20 @@ function displayName(rawName) {
   return titleCased;
 }
 
-function personFromFilename(filename) {
-  const match = filename.match(filenamePattern);
-  if (!match) return null;
+await mkdir(publicDirectory, { recursive: true });
 
-  const prefix = match[1].toUpperCase();
-  const name = displayName(match[2]);
-  const person = {
+// Read only source portraits: generated public copies can outlive a rename.
+const profiles = new Map();
+for (const filename of await readdir(sourceDirectory)) {
+  const match = filename.match(filenamePattern);
+  if (!match) continue;
+  const [, role, rawName, slot = "1"] = match;
+  const prefix = role.toUpperCase().replace(/^PHD$/, "PG");
+  const name = displayName(rawName);
+  const key = prefix + ":" + name;
+  const person = profiles.get(key) ?? {
     name,
     role: roleDetails[prefix].label,
-    image: `/images/people/${filename}`,
     alt: `Portrait of ${name}`,
     order: roleDetails[prefix].order,
   };
@@ -55,22 +49,15 @@ function personFromFilename(filename) {
     person.email = "tan.anthony@nus.edu.sg";
   }
 
-  return person;
-}
-
-await mkdir(publicDirectory, { recursive: true });
-
-const publicFiles = await imageFiles(publicDirectory);
-const sourceFiles = await imageFiles(sourceDirectory);
-
-for (const filename of sourceFiles) {
+  const field = slot === "2" ? "hoverImage" : "image";
+  if (person[field]) throw new Error("Duplicate portrait: " + filename);
+  person[field] = "/images/people/" + filename;
+  profiles.set(key, person);
   await copyFile(path.join(sourceDirectory, filename), path.join(publicDirectory, filename));
 }
 
-const filenames = [...new Map([...publicFiles, ...sourceFiles].map((filename) => [filename.toLowerCase(), filename])).values()];
-const discoveredPeople = filenames
-  .map(personFromFilename)
-  .filter(Boolean)
+const discoveredPeople = [...profiles.values()]
+  .filter((person) => person.image)
   .sort((left, right) => left.order - right.order || left.name.localeCompare(right.name));
 
 if (!discoveredPeople.some((person) => person.role === "Principal Investigator")) {
