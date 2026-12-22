@@ -9,6 +9,12 @@ const dateFormatter = new Intl.DateTimeFormat("en-GB", {
 export function NewsCard({ item, compact = false }: { item: NewsItem; compact?: boolean }) {
   const images = item.images ?? [];
   const cover = images.find((image) => image.src === item.coverSrc) ?? images[0];
+  const galleryLayout =
+    images.length === 3 && images[0].height > images[0].width
+      ? " portrait-first"
+      : images.length === 2 && images[1].height > images[1].width
+        ? " portrait-last"
+        : "";
   const hasImages = images.length > 0;
 
   return (
@@ -50,7 +56,7 @@ export function NewsCard({ item, compact = false }: { item: NewsItem; compact?: 
         </div>
       ) : null}
       {compact && hasImages ? (
-        <div className="news-gallery" role="group" aria-label={`Photographs from ${item.title}`}>
+        <div className={`news-gallery${galleryLayout}`} role="group" aria-label={`Photographs from ${item.title}`}>
           {images.map((image) => (
             <figure key={image.src}>
               <img
