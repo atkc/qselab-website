@@ -20,12 +20,46 @@ export type NewsItem = {
   type: "Paper" | "Media" | "People" | "Event" | "Opportunity" | "Award";
   title: string;
   summary: string;
+  intro?: string;
+  highlights?: string[];
+  closing?: string;
+  coverSrc?: string;
   links: NewsLink[];
   images?: NewsImage[];
   featured?: boolean;
 };
 
 export const newsItems: NewsItem[] = [
+  {
+    date: "2026-12-22",
+    type: "Opportunity",
+    title: "We are hiring! Two postdoctoral positions in diamond device engineering",
+    summary: "We are growing the team! We are looking for two postdocs to join us at QSE Lab from April 2027 to develop next-generation diamond devices for quantum sensing.",
+    intro: "We would especially love to hear from you if you have",
+    highlights: [
+      "Strong hands-on experience in nanofabrication, particularly with diamond.",
+      "Experience with nitrogen-vacancy (NV) centre-based quantum sensing.",
+      "An entrepreneurial mindset and aspirations to turn research into real-world technologies.",
+    ],
+    closing: "If you are excited about building quantum devices and taking them beyond the lab, come have a chat with us!",
+    links: [{ label: "Join Us", href: "/#join" }],
+    featured: true,
+  },
+  {
+    date: "2026-12-22",
+    type: "Event",
+    title: "From the lab to VivoCity via the Southern Ridges!",
+    summary: "We traded our lab coats for walking shoes and set off from the lab on a walk along the Southern Ridges, making our way through the interconnected green spaces of Kent Ridge Park, HortPark, Telok Blangah Hill Park and Mount Faber Park, before finally arriving at VivoCity!",
+    closing: "We rounded off the outing with a well-deserved year-end lunch to celebrate our first four months of building QSE Lab together. A big thank you to everyone who has been part of this journey so far. Here's to more exciting science, adventures and good food in 2027!",
+    links: [],
+    coverSrc: "/images/news/southern-ridges-group.webp",
+    images: [
+      { src: "/images/news/southern-ridges-departure.webp", alt: "QSE Lab members setting off past the NUS Central Library", width: 1200, height: 1600 },
+      { src: "/images/news/southern-ridges-group.webp", alt: "Group selfie on the steps along the Southern Ridges walk", width: 1600, height: 1200 },
+      { src: "/images/news/southern-ridges-lunch.webp", alt: "The team gathered around the table for our year-end lunch at VivoCity", width: 1600, height: 1200 },
+    ],
+    featured: true,
+  },
   {
     date: "2026-09-30",
     type: "Event",

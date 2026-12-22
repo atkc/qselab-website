@@ -86,7 +86,7 @@ export function RecruitmentBanner() {
             ))}
           </p>
           <p>
-            <strong>1 postdoctoral researcher</strong> in{" "}
+            <strong>2 postdocs</strong> in diamond device engineering and <strong>1 postdoc</strong> in{" "}
             {postdocThemes.map((theme) => (
               <Link key={theme.slug} href={`/research/${theme.slug}/`} aria-label={`Research ${theme.number}: ${theme.title}`}>
                 Research {theme.number}
@@ -110,7 +110,7 @@ export function JoinSection() {
           <p className="eyebrow">Join us</p>
           <h2 id="join-heading">Build quantum systems with us.</h2>
           <p className={styles.introText}>
-            We are recruiting PhD students in research areas 01–03 and one postdoctoral researcher in research area 04.
+            We are recruiting PhD students in research areas 01–03, two postdocs in diamond device engineering and one postdoc in research area 04.
             We also welcome master’s, student internship and collaboration enquiries.
           </p>
         </div>
@@ -148,8 +148,14 @@ export function JoinSection() {
           </p>
         </article>
         <article id="join-postdoc" className={styles.panel} aria-labelledby="postdoc-opening-heading">
-          <p className="eyebrow">Research 04 · 1 opening</p>
-          <h3 id="postdoc-opening-heading">Postdoctoral researcher</h3>
+          <p className="eyebrow">Postdoctoral opportunities</p>
+          <h3 id="postdoc-opening-heading">Postdoctoral researchers</h3>
+          <h4>Diamond device engineering · 2 openings</h4>
+          <p>Starting in April 2027, develop diamond devices for quantum sensing. Email Anthony with your CV and a short description of your research interests.</p>
+          <a className={styles.inlineLink} href={`${email}?subject=Postdoctoral%20enquiry%20%E2%80%94%20Diamond%20device%20engineering`}>
+            Enquire about diamond device engineering ↗
+          </a>
+          <h4>Research 04 · 1 opening</h4>
           <ul className={styles.themeList}>
             {postdocThemes.map((theme) => (
               <li key={theme.slug}>

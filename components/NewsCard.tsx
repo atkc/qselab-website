@@ -8,6 +8,7 @@ const dateFormatter = new Intl.DateTimeFormat("en-GB", {
 
 export function NewsCard({ item, compact = false }: { item: NewsItem; compact?: boolean }) {
   const images = item.images ?? [];
+  const cover = images.find((image) => image.src === item.coverSrc) ?? images[0];
   const hasImages = images.length > 0;
 
   return (
@@ -15,10 +16,10 @@ export function NewsCard({ item, compact = false }: { item: NewsItem; compact?: 
       {!compact && hasImages ? (
         <div className="news-card-cover" aria-hidden="true">
           <img
-            src={images[0].src}
+            src={cover.src}
             alt=""
-            width={images[0].width}
-            height={images[0].height}
+            width={cover.width}
+            height={cover.height}
           />
         </div>
       ) : null}
@@ -28,7 +29,18 @@ export function NewsCard({ item, compact = false }: { item: NewsItem; compact?: 
       </div>
       <h3>{item.title}</h3>
       <p>{item.summary}</p>
-      {item.links.length > 0 ? (
+      {item.highlights && (
+        <>
+          <p style={{ marginTop: "1em" }}>{item.intro}</p>
+          <ul style={{ paddingLeft: "1.25rem", color: "var(--muted)" }}>
+            {item.highlights.map((point) => <li key={point}>{point}</li>)}
+          </ul>
+        </>
+      )}
+      {item.closing && <p style={{ marginTop: "1em" }}>{item.closing}</p>}
+      {item.links.length === 1 && item.links[0].href === "/#join" ? (
+        <p style={{ marginTop: "1em" }}>Head over to our <a href={item.links[0].href}><strong><u>{item.links[0].label}</u></strong></a> section for application details.</p>
+      ) : item.links.length > 0 ? (
         <div className="inline-links">
           {item.links.map((link) => (
             <a key={link.href} href={link.href} target={link.href.startsWith("http") ? "_blank" : undefined} rel={link.href.startsWith("http") ? "noreferrer" : undefined}>
