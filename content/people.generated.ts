@@ -9,11 +9,11 @@ export const generatedPeople = [
     "hoverImage": "/images/people/PI_Anthony_K_C_Tan_2.webp"
   },
   {
-    "name": "Anju Bathla",
+    "name": "Anuj Bathla",
     "role": "Postdoctoral Researcher",
-    "alt": "Portrait of Anju Bathla",
-    "image": "/images/people/PD_Anju_Bathla_1.webp",
-    "hoverImage": "/images/people/PD_Anju_Bathla_2.webp"
+    "alt": "Portrait of Anuj Bathla",
+    "image": "/images/people/PD_Anuj_Bathla_1.webp",
+    "hoverImage": "/images/people/PD_Anuj_Bathla_2.webp"
   },
   {
     "name": "Dayne Dai",
